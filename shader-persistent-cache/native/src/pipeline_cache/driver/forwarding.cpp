@@ -565,11 +565,12 @@ HL_PRIM void HL_NAME(copy_descriptors_simple)(int a0, int64 a1, int64 a2, int a3
 
 DEFINE_PRIM(_VOID, copy_descriptors_simple, _I32 _I64 _I64 _I32);
 
-HL_PRIM void HL_NAME(check_feature_support)(int a0, vbyte * a1, int a2) {
-	if (GReal_check_feature_support) GReal_check_feature_support(a0, a1, a2);
+HL_PRIM bool HL_NAME(check_feature_support)(int a0, vbyte * a1, int a2) {
+	if (GReal_check_feature_support) return GReal_check_feature_support(a0, a1, a2);
+	return false;
 }
 
-DEFINE_PRIM(_VOID, check_feature_support, _I32 _BYTES _I32);
+DEFINE_PRIM(_BOOL, check_feature_support, _I32 _BYTES _I32);
 
 HL_PRIM vbyte * HL_NAME(get_device_name)() {
 	if (GReal_get_device_name) return GReal_get_device_name();
@@ -643,3 +644,23 @@ HL_PRIM void HL_NAME(command_queue_suspend)(dx_resource a0) {
 }
 
 DEFINE_PRIM(_VOID, command_queue_suspend, _RESOURCE);
+
+// NVIDIA Aftermath GPU crash dump integration (added by Farever game update)
+HL_PRIM void HL_NAME(aftermath_begin_event)(dx_aftermath_context a0, vbyte * a1) {
+	if (GReal_aftermath_begin_event) GReal_aftermath_begin_event(a0, a1);
+}
+
+DEFINE_PRIM(_VOID, aftermath_begin_event, _AFTERMATH_CONTEXT _BYTES);
+
+HL_PRIM dx_aftermath_context HL_NAME(aftermath_create_context)(dx_resource a0) {
+	if (GReal_aftermath_create_context) return GReal_aftermath_create_context(a0);
+	return NULL;
+}
+
+DEFINE_PRIM(_AFTERMATH_CONTEXT, aftermath_create_context, _RESOURCE);
+
+HL_PRIM void HL_NAME(aftermath_end_event)(dx_aftermath_context a0) {
+	if (GReal_aftermath_end_event) GReal_aftermath_end_event(a0);
+}
+
+DEFINE_PRIM(_VOID, aftermath_end_event, _AFTERMATH_CONTEXT);

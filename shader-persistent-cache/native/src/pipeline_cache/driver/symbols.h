@@ -96,7 +96,7 @@ typedef void (*Fn_resize)(int, int, int, int);
 typedef bool (*Fn_update_sub_resource)(dx_resource, dx_resource, dx_resource, int64, int, int, void *);
 typedef int (*Fn_get_constant)(int);
 typedef void (*Fn_copy_descriptors_simple)(int, int64, int64, int);
-typedef void (*Fn_check_feature_support)(int, vbyte *, int);
+typedef bool (*Fn_check_feature_support)(int, vbyte *, int);
 typedef vbyte * (*Fn_get_device_name)(void);
 typedef varray * (*Fn_list_devices)(void);
 typedef int64 (*Fn_get_driver_version)(void);
@@ -106,6 +106,11 @@ typedef void (*Fn_query_video_memory_info)(int, void *);
 typedef void (*Fn_set_gpu_crash_handler)(vclosure *);
 typedef void (*Fn_set_swap_chain)(dx_swapchain);
 typedef void (*Fn_get_resource_allocation_info)(void *, void *);
+
+// Added by a Farever game update - NVIDIA Aftermath GPU crash dump integration
+typedef void (*Fn_aftermath_begin_event)(dx_aftermath_context, vbyte *);
+typedef dx_aftermath_context (*Fn_aftermath_create_context)(dx_resource);
+typedef void (*Fn_aftermath_end_event)(dx_aftermath_context);
 
 typedef dx_factory (*Fn_get_factory)(void);
 typedef void (*Fn_set_factory)(dx_factory);
@@ -211,6 +216,9 @@ extern Fn_query_video_memory_info GReal_query_video_memory_info;
 extern Fn_set_gpu_crash_handler GReal_set_gpu_crash_handler;
 extern Fn_set_swap_chain GReal_set_swap_chain;
 extern Fn_get_resource_allocation_info GReal_get_resource_allocation_info;
+extern Fn_aftermath_begin_event GReal_aftermath_begin_event;
+extern Fn_aftermath_create_context GReal_aftermath_create_context;
+extern Fn_aftermath_end_event GReal_aftermath_end_event;
 extern Fn_get_factory GReal_get_factory;
 extern Fn_set_factory GReal_set_factory;
 extern Fn_set_device GReal_set_device;

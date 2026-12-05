@@ -102,6 +102,9 @@ Fn_query_video_memory_info GReal_query_video_memory_info = NULL;
 Fn_set_gpu_crash_handler GReal_set_gpu_crash_handler = NULL;
 Fn_set_swap_chain GReal_set_swap_chain = NULL;
 Fn_get_resource_allocation_info GReal_get_resource_allocation_info = NULL;
+Fn_aftermath_begin_event GReal_aftermath_begin_event = NULL;
+Fn_aftermath_create_context GReal_aftermath_create_context = NULL;
+Fn_aftermath_end_event GReal_aftermath_end_event = NULL;
 Fn_get_factory GReal_get_factory = NULL;
 Fn_set_factory GReal_set_factory = NULL;
 Fn_set_device GReal_set_device = NULL;
@@ -219,6 +222,9 @@ static NativeForward GForwardTable[] = {
 	{ "command_queue_present", (void **)&GReal_command_queue_present },
 	{ "command_queue_resume", (void **)&GReal_command_queue_resume },
 	{ "command_queue_suspend", (void **)&GReal_command_queue_suspend },
+	{ "aftermath_begin_event", (void **)&GReal_aftermath_begin_event },
+	{ "aftermath_create_context", (void **)&GReal_aftermath_create_context },
+	{ "aftermath_end_event", (void **)&GReal_aftermath_end_event },
 };
 
 static HMODULE GImplModule = NULL;

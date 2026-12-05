@@ -19,8 +19,10 @@ typedef void *dx_window;
 typedef void *dx_driver;
 typedef void *dx_factory;
 typedef void *dx_swapchain;
+typedef void *dx_aftermath_context;
 
 #define _RESOURCE _ABSTRACT(dx_resource)
+#define _AFTERMATH_CONTEXT _ABSTRACT(dx_aftermath_context)
 #define _DEVICE _ABSTRACT(dx_device)
 #define _ADAPTER _ABSTRACT(dx_adapter)
 #define _COMPILER _ABSTRACT(dx_compiler)
