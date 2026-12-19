@@ -112,6 +112,11 @@ Fn_command_queue_get_timestamp_frequency GReal_command_queue_get_timestamp_frequ
 Fn_command_queue_present GReal_command_queue_present = NULL;
 Fn_command_queue_resume GReal_command_queue_resume = NULL;
 Fn_command_queue_suspend GReal_command_queue_suspend = NULL;
+Fn_command_queue_update_tile_mappings GReal_command_queue_update_tile_mappings = NULL;
+Fn_create_reserved_resource GReal_create_reserved_resource = NULL;
+Fn_get_resource_tiling GReal_get_resource_tiling = NULL;
+Fn_pipeline_state_get_cached_blob GReal_pipeline_state_get_cached_blob = NULL;
+Fn_release_swap_chain GReal_release_swap_chain = NULL;
 
 struct NativeForward {
 	const char *name;
@@ -225,12 +230,17 @@ static NativeForward GForwardTable[] = {
 	{ "aftermath_begin_event", (void **)&GReal_aftermath_begin_event },
 	{ "aftermath_create_context", (void **)&GReal_aftermath_create_context },
 	{ "aftermath_end_event", (void **)&GReal_aftermath_end_event },
+	{ "command_queue_update_tile_mappings", (void **)&GReal_command_queue_update_tile_mappings },
+	{ "create_reserved_resource", (void **)&GReal_create_reserved_resource },
+	{ "get_resource_tiling", (void **)&GReal_get_resource_tiling },
+	{ "pipeline_state_get_cached_blob", (void **)&GReal_pipeline_state_get_cached_blob },
+	{ "release_swap_chain", (void **)&GReal_release_swap_chain },
 };
 
 static HMODULE GImplModule = NULL;
 
 // GetProcAddress's real return type (FARPROC) and each GReal_<name> global have different
-// C++ types by construction (one per real native's own signature) - this resolves all 103
+// C++ types by construction (one per real native's own signature) - this resolves all 111
 // through one generic loop via the same void** trick shadercache.cpp and ordinary Win32
 // GetProcAddress-table code both already rely on (function pointers and data pointers share
 // representation on this platform/ABI; MSVC/x64 only, matching this whole project's own

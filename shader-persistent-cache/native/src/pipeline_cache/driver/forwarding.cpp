@@ -664,3 +664,38 @@ HL_PRIM void HL_NAME(aftermath_end_event)(dx_aftermath_context a0) {
 }
 
 DEFINE_PRIM(_VOID, aftermath_end_event, _AFTERMATH_CONTEXT);
+
+// Added by a later Farever game update - tiled-resource, cached pipeline blob and swap-chain
+// teardown exports. Plain forwards like the rest of this file.
+HL_PRIM void HL_NAME(command_queue_update_tile_mappings)(dx_resource a0, dx_resource a1, int a2, void * a3, void * a4, dx_resource a5, int a6, vbyte * a7, vbyte * a8, vbyte * a9, int a10) {
+	if (GReal_command_queue_update_tile_mappings) GReal_command_queue_update_tile_mappings(a0, a1, a2, a3, a4, a5, a6, a7, a8, a9, a10);
+}
+
+DEFINE_PRIM(_VOID, command_queue_update_tile_mappings, _RESOURCE _RESOURCE _I32 _CARRAY _CARRAY _RESOURCE _I32 _BYTES _BYTES _BYTES _I32);
+
+HL_PRIM dx_resource HL_NAME(create_reserved_resource)(void * a0, int a1, void * a2) {
+	if (GReal_create_reserved_resource) return GReal_create_reserved_resource(a0, a1, a2);
+	return NULL;
+}
+
+DEFINE_PRIM(_RESOURCE, create_reserved_resource, _STRUCT _I32 _STRUCT);
+
+HL_PRIM void HL_NAME(get_resource_tiling)(dx_resource a0, int * a1, void * a2, void * a3, int * a4, int a5, void * a6) {
+	if (GReal_get_resource_tiling) GReal_get_resource_tiling(a0, a1, a2, a3, a4, a5, a6);
+}
+
+DEFINE_PRIM(_VOID, get_resource_tiling, _RESOURCE _REF(_I32) _STRUCT _STRUCT _REF(_I32) _I32 _CARRAY);
+
+HL_PRIM vbyte * HL_NAME(pipeline_state_get_cached_blob)(dx_resource a0, int * a1) {
+	if (GReal_pipeline_state_get_cached_blob) return GReal_pipeline_state_get_cached_blob(a0, a1);
+	return NULL;
+}
+
+DEFINE_PRIM(_BYTES, pipeline_state_get_cached_blob, _RESOURCE _REF(_I32));
+
+HL_PRIM int HL_NAME(release_swap_chain)() {
+	if (GReal_release_swap_chain) return GReal_release_swap_chain();
+	return 0;
+}
+
+DEFINE_PRIM(_I32, release_swap_chain, _NO_ARG);

@@ -2,10 +2,10 @@
 
 #include "../types.h"
 
-// One typedef + one resolved function pointer per real "dx12" native (103 total, including
+// One typedef + one resolved function pointer per real "dx12" native (111 total, including
 // get_device - resolved the same way as everything else even though its own stub adds
 // device-capture logic on top of the plain forward). Populated once, in LoadDx12Impl, right
-// after dx12_original.hdll itself loads. Shared by forwarding.cpp (98 mechanical stubs) and
+// after dx12_original.hdll itself loads. Shared by forwarding.cpp (106 mechanical stubs) and
 // intercepts.cpp (the 5 stubs with real cache logic).
 
 typedef dx_device (*Fn_get_device)(void);
@@ -120,6 +120,13 @@ typedef void (*Fn_command_queue_present)(dx_resource, bool);
 typedef void (*Fn_command_queue_resume)(dx_resource);
 typedef void (*Fn_command_queue_suspend)(dx_resource);
 
+// Added by a later Farever game update
+typedef void (*Fn_command_queue_update_tile_mappings)(dx_resource, dx_resource, int, void *, void *, dx_resource, int, vbyte *, vbyte *, vbyte *, int);
+typedef dx_resource (*Fn_create_reserved_resource)(void *, int, void *);
+typedef void (*Fn_get_resource_tiling)(dx_resource, int *, void *, void *, int *, int, void *);
+typedef vbyte * (*Fn_pipeline_state_get_cached_blob)(dx_resource, int *);
+typedef int (*Fn_release_swap_chain)(void);
+
 extern Fn_get_device GReal_get_device;
 extern Fn_resource_release GReal_resource_release;
 extern Fn_resource_set_name GReal_resource_set_name;
@@ -226,7 +233,12 @@ extern Fn_command_queue_get_timestamp_frequency GReal_command_queue_get_timestam
 extern Fn_command_queue_present GReal_command_queue_present;
 extern Fn_command_queue_resume GReal_command_queue_resume;
 extern Fn_command_queue_suspend GReal_command_queue_suspend;
+extern Fn_command_queue_update_tile_mappings GReal_command_queue_update_tile_mappings;
+extern Fn_create_reserved_resource GReal_create_reserved_resource;
+extern Fn_get_resource_tiling GReal_get_resource_tiling;
+extern Fn_pipeline_state_get_cached_blob GReal_pipeline_state_get_cached_blob;
+extern Fn_release_swap_chain GReal_release_swap_chain;
 
-// Loads dx12_original.hdll (via GetDx12ImplPath) and resolves all 103 GReal_<name> pointers above
+// Loads dx12_original.hdll (via GetDx12ImplPath) and resolves all 111 GReal_<name> pointers above
 // from its export table.
 void LoadDx12Impl(const char *selfDir);
